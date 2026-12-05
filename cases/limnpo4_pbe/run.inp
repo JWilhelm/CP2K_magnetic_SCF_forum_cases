@@ -1,0 +1,138 @@
+
+&GLOBAL
+  PROJECT forum
+  RUN_TYPE ENERGY
+  PRINT_LEVEL  HIGH
+&END GLOBAL
+
+
+
+&FORCE_EVAL
+  METHOD QS
+  &SUBSYS
+    &CELL
+        CELL_FILE_NAME 1529149.cif
+        CELL_FILE_FORMAT cif
+        MULTIPLE_UNIT_CELL 2 2 2
+    &END CELL
+    &TOPOLOGY
+      COORD_FILE_NAME 1529149.cif
+      COORD_FILE_FORMAT cif
+      MULTIPLE_UNIT_CELL 2 2 2
+    &END TOPOLOGY    
+    
+    &KIND P
+      BASIS_SET  IGLO-II
+      POTENTIAL  ALL
+    &END KIND
+    
+    &KIND P+5
+        ELEMENT P
+        BASIS_SET  IGLO-II
+        POTENTIAL  ALL
+    &END KIND
+
+    &KIND Li
+      BASIS_SET  Ahlrichs-VTZ
+      POTENTIAL  ALL
+    &END KIND
+    
+    &KIND Li+1
+        ELEMENT Li
+      BASIS_SET  Ahlrichs-VTZ
+      POTENTIAL  ALL
+    &END KIND
+    
+    &KIND O
+      BASIS_SET  IGLO-II
+      POTENTIAL  ALL
+    &END KIND
+    
+    &KIND O-2
+        ELEMENT O
+      BASIS_SET  IGLO-II
+      POTENTIAL  ALL
+    &END KIND
+    
+    &KIND Mn
+      BASIS_SET  Ahlrichs-VTZ
+      POTENTIAL  ALL
+      #MAGNETIZATION 5
+    &END KIND
+
+    &KIND Mn+2
+        ELEMENT Mn
+      BASIS_SET  Ahlrichs-VTZ
+      POTENTIAL  ALL
+      #MAGNETIZATION 5
+    &END KIND
+  &END SUBSYS
+    
+    
+
+
+  
+  &DFT
+    BASIS_SET_FILE_NAME EMSL_BASIS_SETS
+    POTENTIAL_FILE_NAME POTENTIAL
+    #WFN_RESTART_FILE_NAME  ../NMR-RESTART.wfn
+    MULTIPLICITY 161
+    RELAX_MULTIPLICITY 0.0001
+    LSD
+    CHARGE 0
+    &MGRID
+      NGRIDS 5
+      REL_CUTOFF 60
+      COMMENSURATE 
+      CUTOFF 500
+    &END MGRID
+    &QS
+      METHOD GAPW
+    &END QS
+    &POISSON
+    &END POISSON
+    &SCF
+      SCF_GUESS ATOMIC
+      EPS_SCF 1.0E-07
+      MAX_SCF 300
+      ADDED_MOS 500
+      &DIAGONALIZATION
+        ALGORITHM STANDARD
+      &END DIAGONALIZATION
+      &MIXING
+        METHOD BROYDEN_MIXING
+        ALPHA 0.2
+        BETA 0.5
+        NBUFFER 32
+        ALPHA_MAG 0.8
+        BETA_MAG 0.0
+        GMIX_P T
+      &END MIXING
+      &PRINT
+        &RESTART ON
+        &END RESTART
+      &END PRINT
+    &END SCF  
+    &XC
+        &XC_FUNCTIONAL PBE
+        &END XC_FUNCTIONAL
+    &END XC
+    &PRINT
+        &E_DENSITY_CUBE
+            FILENAME E_DENSITY
+        &END E_DENSITY_CUBE
+        &HYPERFINE_COUPLING_TENSOR
+            FILENAME hfc
+            INTERACTION_RADIUS 30
+        &END HYPERFINE_COUPLING_TENSOR
+    &END PRINT
+  &END DFT
+  
+  &PROPERTIES
+
+  &END PROPERTIES
+&END FORCE_EVAL
+
+
+
+    

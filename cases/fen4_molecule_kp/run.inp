@@ -1,0 +1,173 @@
+&GLOBAL
+	PROJECT_NAME forum
+	RUN_TYPE ENERGY
+	PRINT_LEVEL MEDIUM
+	PREFERRED_DIAG_LIBRARY SCALAPACK 	 #default-ELPA, when scf discontinues, uncomment this tag
+	#PREFERRED_FFT_LIBRARY FFTSG 	 #Stefan Goedecker-FFT(FFTSG), cp2k recommends for PSOLVER of WAVELET, default-FFTW3
+&END GLOBAL
+&FORCE_EVAL
+	METHOD QUICKSTEP
+	STRESS_TENSOR ANALYTICAL 	 #others:NUMERICAL, DIAGONAL_ANALYTICAL, DIAGONAL_NUMERICAL, uncomment for CELL_OPT, GEO_OPT, BAROSTAT(MD)
+	&SUBSYS
+		&CELL
+			A    8.37900000    0.00000000    0.00000000
+			B    0.00000000    8.37900000    0.00000000
+			C    0.00000000    0.00000000    17.66180000
+			PERIODIC XYZ 	 #should match with that in &PSOLVER
+			ALPHA_BETA_GAMMA 90.0 90.0 90.0
+		&END CELL
+		&COORD
+			Fe    4.18956266    4.18934651    2.71895159
+			C    4.19013970    0.72324531    2.72432564
+			C    2.96881029    1.40749451    2.72413341
+			C    5.40942202    1.40769025    2.72378588
+			C    6.66354070    7.67452808    2.72306177
+			C    6.66442894    0.70394019    2.72291946
+			C    7.67479020    1.71440945    2.72304129
+			C    6.97108379    2.96956065    2.72363976
+			C    1.71571283    0.70401737    2.72339039
+			C    0.70450296    1.71534357    2.72308638
+			C    1.40793502    2.96857355    2.72393737
+			C    0.72377361    4.18977149    2.72412153
+			C    1.40818247    5.40897085    2.72379340
+			C    2.96981814    6.97085377    2.72413138
+			C    1.71481949    7.67460465    2.72325220
+			C    0.70445688    6.66410188    2.72304797
+			C    5.41044323    6.97105857    2.72395892
+			C    6.97127811    5.40998824    2.72362401
+			C    7.67474479    6.66320181    2.72289954
+			C    4.18911520    7.65529597    2.72447628
+			C    7.65547699    4.18875811    2.72396419
+			N    5.58512802    2.79373525    2.72310924
+			N    2.79330052    2.79291423    2.72330171
+			N    2.79410217    5.58485635    2.72330014
+			N    5.58589548    5.58568012    2.72311371
+		&END COORD
+		&KIND Fe
+			ELEMENT Fe
+			BASIS_SET TZVP-MOLOPT-SR-GTH-q16
+			POTENTIAL GTH-PBE-q16
+			MAGNETIZATION 4
+		&END KIND
+		&KIND C
+			ELEMENT C
+			BASIS_SET DZVP-MOLOPT-SR-GTH-q4
+			POTENTIAL GTH-PBE-q4
+			MAGNETIZATION 0.6
+		&END KIND
+		&KIND N
+			ELEMENT N
+			BASIS_SET DZVP-MOLOPT-SR-GTH-q5
+			POTENTIAL GTH-PBE-q5
+			MAGNETIZATION 0.6
+		&END KIND
+	&END SUBSYS
+	&DFT
+		BASIS_SET_FILE_NAME BASIS_MOLOPT
+		BASIS_SET_FILE_NAME BASIS_MOLOPT_UCL
+		POTENTIAL_FILE_NAME POTENTIAL
+		#WFN_RESTART_FILE_NAME FeN4_geoopt-RESTART.kp(.wfn)
+		SORT_BASIS EXP
+		CHARGE 0
+		MULTIPLICITY 5
+		RELAX_MULTIPLICITY 1E-05
+		UKS T 	 #when using spin-polarized calculation
+		&KPOINTS
+			SCHEME MONKHORST-PACK 3 3 1 	 #currently not support: OT, DFT+U, output PDOS, output molden, phonon, LSSCF, SCCS, TDDFT, IR,Raman,NMR...
+			#FULL_GRID T 	 #default-F, use full non-reduced kpoint grid, T considers the inversion to reduce kpoints
+		&END KPOINTS
+		&QS
+			EPS_DEFAULT 1E-12 	 #1E-14-vibration, 1E-10-MD
+			EPS_PGF_ORB 1E-6 	 #precision of the overlap matrix elements, value is sqrt(EPS_DEFAULT)
+			EXTRAPOLATION USE_PREV_P 	 #for geo_opt, montcarlo,default-ASPC (or PS, for stable MD, not for kpoints), USE_GUESS
+			#EXTRAPOLATION_ORDER 3 	 #default, typical 2-4, higher value for accuracy with cost
+			METHOD GPW
+		&END QS
+		&XC
+			&XC_FUNCTIONAL
+				&GGA_X_RPBE
+				&END GGA_X_RPBE
+				&GGA_C_PBE
+				&END GGA_C_PBE
+			&END XC_FUNCTIONAL
+			&VDW_POTENTIAL
+				POTENTIAL_TYPE PAIR_POTENTIAL
+				&PAIR_POTENTIAL
+					PARAMETER_FILE_NAME dftd3.dat
+					TYPE DFTD3(BJ) 	 #DFTD3(BJ) with BJ damping, others:DFTD2-Grimme, DFTD3-Grimme-zero-damping
+					#D3BJ_SCALING 1.0 1.0 1.0 1.0 	 s6,a1,s8,a2 for D3(BJ),if zero, guess from reference functional
+					REFERENCE_FUNCTIONAL RPBE 	 #not set for XTB
+					CALCULATE_C9_TERM F
+				&END PAIR_POTENTIAL
+			&END VDW_POTENTIAL
+		&END XC
+		&POISSON
+			PERIODIC XYZ 	 # should match with that in &CELL
+			PSOLVER PERIODIC 	 #others:MT-0D,2D-twice lattice cell size, WAVELET-0D,2D(only XZ),3D-must cubic box and centered molecule
+		&END POISSON
+		&MGRID
+			CUTOFF 400 	 #300, 400, 600, [Ry], not need for semi-emperical calc.
+			REL_CUTOFF 55 	 # 45, 55, 65, [Ry], 50+-10Ry might be highly accurate results
+			NGRIDS 5 	 #number of multigrids to use, default-4
+		&END MGRID
+		&SCF
+      SCF_GUESS ATOMIC
+      EPS_SCF 1.0E-06
+      MAX_SCF 300
+      ADDED_MOS 50
+      &DIAGONALIZATION
+        ALGORITHM STANDARD
+      &END DIAGONALIZATION
+      &MIXING
+        METHOD BROYDEN_MIXING
+        ALPHA 0.2
+        BETA 0.5
+        NBUFFER 32
+        ALPHA_MAG 0.8
+        BETA_MAG 0.0
+      &END MIXING
+			&SMEAR ON
+				ELECTRONIC_TEMPERATURE 300
+				METHOD FERMI_DIRAC
+				#WINDOW_SIZE [eV] 0.3 	 #size of the energy window centred at the Fermi level
+			&END SMEAR
+      &PRINT
+        &RESTART ON
+        &END RESTART
+      &END PRINT
+		&END SCF
+		&PRINT
+			&E_DENSITY_CUBE
+				ADD_LAST NUMERIC 	 #even each set to 0, might print
+				COMMON_ITERATION_LEVELS 3
+				STRIDE 2 2 2
+				&EACH
+					QS_SCF 0
+					#GEO_OPT 0
+					#CELL_OPT 0
+					#MD 50
+				&END EACH
+			&END E_DENSITY_CUBE
+		&END PRINT
+	&END DFT
+	&PRINT
+		&STRESS_TENSOR ON
+			FILENAME 
+			ADD_LAST NUMERIC 	 #even each set to 0, might print the last
+			COMMON_ITERATION_LEVELS 1 	 #if 0, create projectname-1_steps.stress_tensor
+			&EACH
+				GEO_OPT 1
+				QS_SCF 0
+			&END EACH
+		&END STRESS_TENSOR
+		&FORCES ON
+			FILENAME atomic_forces
+			ADD_LAST NUMERIC 	 #even each set to 0, might print the last
+			COMMON_ITERATION_LEVELS 1 	 #if 0, create projectname-1_atomic_forces_steps.xyz
+			&EACH
+				GEO_OPT 1
+				QS_SCF 0
+			&END EACH
+		&END FORCES
+	&END PRINT
+&END FORCE_EVAL

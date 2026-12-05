@@ -1,0 +1,1316 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             83 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                              16
+ DBCSR| OMP: Current number of threads                                         2
+ DBCSR| OMP: Max number of threads                                             2
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-05 01:58:24.770
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2cn0807
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2963567
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_magnetic_scf/0345_foru
+                                           m_magnetic_2024_2026/runs/ni111_16/br
+                                           oyden
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   0fa5e2d5b4
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libvori libbqb libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-03 00:05:53
+ CP2K| Program compiled on                                             n2lcn0133
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_magnetic_scf/0000_build_occrank/build_p5nr
+ CP2K| Program executable     /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_magnetic_scf/0000_build_occrank/runtime_p5nr/cp2
+ CP2K|                        k.psmp
+ CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_magnetic_scf/0000_build_occrank/source/data
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                    Ni_111_test.cif
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                      forum
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization requested                          F
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                            16
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    2
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            263897556     263897556     263897556     263897556
+ MEMORY| MemFree             122091252     122091252     122091252     122091252
+ MEMORY| Buffers                212096        212096        212096        212096
+ MEMORY| Cached               14453672      14453672      14453672      14453672
+ MEMORY| Slab                  2160024       2160024       2160024       2160024
+ MEMORY| SReclaimable           382896        382896        382896        382896
+ MEMORY| MemLikelyFree       123828788     123828788     123828788     123828788
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                           390.391943
+ CELL| Vector a [angstrom]:       4.985     0.000     0.000   |a| =     4.984960
+ CELL| Vector b [angstrom]:      -2.492     4.317     0.000   |b| =     4.984960
+ CELL| Vector c [angstrom]:       0.000     0.000    18.140   |c| =    18.140400
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                   120.000000
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                            XY
+
+ CELL_REF| Volume [angstrom^3]:                                       390.391943
+ CELL_REF| Vector a [angstrom     4.985     0.000     0.000   |a| =     4.984960
+ CELL_REF| Vector b [angstrom    -2.492     4.317     0.000   |b| =     4.984960
+ CELL_REF| Vector c [angstrom     0.000     0.000    18.140   |c| =    18.140400
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                               120.000000
+ CELL_REF| Numerically orthorhombic:                                          NO
+ CELL_REF| Periodicity                                                        XY
+
+ CELL_CIF| Volume [angstrom^3]:                                       390.391943
+ CELL_CIF| Vector a [angstrom     4.985     0.000     0.000   |a| =     4.984960
+ CELL_CIF| Vector b [angstrom    -2.492     4.317     0.000   |b| =     4.984960
+ CELL_CIF| Vector c [angstrom     0.000     0.000    18.140   |c| =    18.140400
+ CELL_CIF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_CIF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_CIF| Angle (a,b), gamma [degree]:                               120.000000
+ CELL_CIF| Numerically orthorhombic:                                          NO
+ CELL_CIF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+ DFT| Spin unrestricted (spin-polarized) Kohn-Sham calculation               UKS
+ DFT| Multiplicity                                                            33
+ DFT| Number of spin states                                                    2
+ DFT| Charge                                                                   0
+ DFT| Self-interaction correction (SIC)                                       NO
+ DFT| Cutoffs: density                                              1.000000E-10
+ DFT|          gradient                                             1.000000E-10
+ DFT|          tau                                                  1.000000E-10
+ DFT|          cutoff_smoothing_range                               0.000000E+00
+ DFT| XC density smoothing                                                  NONE
+ DFT| XC derivatives                                                          PW
+
+ FUNCTIONAL| PBE:
+ FUNCTIONAL| J.P.Perdew, K.Burke, M.Ernzerhof, Phys. Rev. Letter, vol. 77, n 18,
+ FUNCTIONAL|  pp. 3865-3868, (1996) {spin polarized}                            
+
+
+ QS| Method:                                                                 GPW
+ QS| Density plane wave grid type                        NON-SPHERICAL FULLSPACE
+ QS| Number of grid levels:                                                    4
+ QS| Density cutoff [a.u.]:                                                200.0
+ QS| Multi grid cutoff [a.u.]: 1) grid level                               200.0
+ QS|                           2) grid level                                66.7
+ QS|                           3) grid level                                22.2
+ QS|                           4) grid level                                 7.4
+ QS| Grid level progression factor:                                          3.0
+ QS| Relative density cutoff [a.u.]:                                        30.0
+ QS| Interaction thresholds: eps_pgf_orb:                                1.0E-06
+ QS|                         eps_filter_matrix:                          0.0E+00
+ QS|                         eps_core_charge:                            1.0E-14
+ QS|                         eps_rho_gspace:                             1.0E-12
+ QS|                         eps_rho_rspace:                             1.0E-12
+ QS|                         eps_gvg_rspace:                             1.0E-06
+ QS|                         eps_ppl:                                    1.0E-02
+ QS|                         eps_ppnl:                                   1.0E-08
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: Ni                                    Number of atoms:      16
+
+     Orbital Basis Set                                        DZVP-MOLOPT-SR-GTH
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               8
+       Number of primitive Cartesian functions:                                6
+       Number of Cartesian basis functions:                                   31
+       Number of spherical basis functions:                                   26
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s               10.077428      -0.684558
+                                                         5.847736      -0.844524
+                                                         2.494033       1.088856
+                                                         0.988355       0.395503
+                                                         0.344978       0.010224
+                                                         0.099466      -0.003250
+
+                          1       2    3s               10.077428       0.096747
+                                                         5.847736       0.162504
+                                                         2.494033      -0.297192
+                                                         0.988355      -0.319752
+                                                         0.344978       0.088318
+                                                         0.099466       0.118587
+
+                          1       3    4s               10.077428       0.036437
+                                                         5.847736      -0.381480
+                                                         2.494033       0.003759
+                                                         0.988355      -1.048256
+                                                         0.344978       0.855825
+                                                         0.099466      -0.176350
+
+                          1       4    3px              10.077428      -3.133913
+                                                         5.847736       3.027656
+                                                         2.494033       2.353227
+                                                         0.988355       0.554184
+                                                         0.344978       0.019462
+                                                         0.099466      -0.000291
+                          1       4    3py              10.077428      -3.133913
+                                                         5.847736       3.027656
+                                                         2.494033       2.353227
+                                                         0.988355       0.554184
+                                                         0.344978       0.019462
+                                                         0.099466      -0.000291
+                          1       4    3pz              10.077428      -3.133913
+                                                         5.847736       3.027656
+                                                         2.494033       2.353227
+                                                         0.988355       0.554184
+                                                         0.344978       0.019462
+                                                         0.099466      -0.000291
+
+                          1       5    4px              10.077428      -0.112729
+                                                         5.847736      -0.114008
+                                                         2.494033      -0.347303
+                                                         0.988355      -0.110323
+                                                         0.344978       0.154096
+                                                         0.099466       0.058386
+                          1       5    4py              10.077428      -0.112729
+                                                         5.847736      -0.114008
+                                                         2.494033      -0.347303
+                                                         0.988355      -0.110323
+                                                         0.344978       0.154096
+                                                         0.099466       0.058386
+                          1       5    4pz              10.077428      -0.112729
+                                                         5.847736      -0.114008
+                                                         2.494033      -0.347303
+                                                         0.988355      -0.110323
+                                                         0.344978       0.154096
+                                                         0.099466       0.058386
+
+                          1       6    4dx2             10.077428       8.232726
+                                                         5.847736       9.105758
+                                                         2.494033       2.849835
+                                                         0.988355       0.554319
+                                                         0.344978       0.067245
+                                                         0.099466       0.001940
+                          1       6    4dxy             10.077428      14.259500
+                                                         5.847736      15.771636
+                                                         2.494033       4.936060
+                                                         0.988355       0.960109
+                                                         0.344978       0.116472
+                                                         0.099466       0.003360
+                          1       6    4dxz             10.077428      14.259500
+                                                         5.847736      15.771636
+                                                         2.494033       4.936060
+                                                         0.988355       0.960109
+                                                         0.344978       0.116472
+                                                         0.099466       0.003360
+                          1       6    4dy2             10.077428       8.232726
+                                                         5.847736       9.105758
+                                                         2.494033       2.849835
+                                                         0.988355       0.554319
+                                                         0.344978       0.067245
+                                                         0.099466       0.001940
+                          1       6    4dyz             10.077428      14.259500
+                                                         5.847736      15.771636
+                                                         2.494033       4.936060
+                                                         0.988355       0.960109
+                                                         0.344978       0.116472
+                                                         0.099466       0.003360
+                          1       6    4dz2             10.077428       8.232726
+                                                         5.847736       9.105758
+                                                         2.494033       2.849835
+                                                         0.988355       0.554319
+                                                         0.344978       0.067245
+                                                         0.099466       0.001940
+
+                          1       7    5dx2             10.077428      -2.715373
+                                                         5.847736      -4.020640
+                                                         2.494033      -1.397569
+                                                         0.988355      -0.076143
+                                                         0.344978       0.033435
+                                                         0.099466       0.026032
+                          1       7    5dxy             10.077428      -4.703164
+                                                         5.847736      -6.963952
+                                                         2.494033      -2.420661
+                                                         0.988355      -0.131883
+                                                         0.344978       0.057911
+                                                         0.099466       0.045088
+                          1       7    5dxz             10.077428      -4.703164
+                                                         5.847736      -6.963952
+                                                         2.494033      -2.420661
+                                                         0.988355      -0.131883
+                                                         0.344978       0.057911
+                                                         0.099466       0.045088
+                          1       7    5dy2             10.077428      -2.715373
+                                                         5.847736      -4.020640
+                                                         2.494033      -1.397569
+                                                         0.988355      -0.076143
+                                                         0.344978       0.033435
+                                                         0.099466       0.026032
+                          1       7    5dyz             10.077428      -4.703164
+                                                         5.847736      -6.963952
+                                                         2.494033      -2.420661
+                                                         0.988355      -0.131883
+                                                         0.344978       0.057911
+                                                         0.099466       0.045088
+                          1       7    5dz2             10.077428      -2.715373
+                                                         5.847736      -4.020640
+                                                         2.494033      -1.397569
+                                                         0.988355      -0.076143
+                                                         0.344978       0.033435
+                                                         0.099466       0.026032
+
+                          1       8    5fx3             10.077428      -0.467694
+                                                         5.847736       0.618100
+                                                         2.494033       0.066069
+                                                         0.988355       0.262898
+                                                         0.344978       0.004720
+                                                         0.099466       0.007748
+                          1       8    5fx2y            10.077428      -1.045795
+                                                         5.847736       1.382114
+                                                         2.494033       0.147734
+                                                         0.988355       0.587859
+                                                         0.344978       0.010555
+                                                         0.099466       0.017325
+                          1       8    5fx2z            10.077428      -1.045795
+                                                         5.847736       1.382114
+                                                         2.494033       0.147734
+                                                         0.988355       0.587859
+                                                         0.344978       0.010555
+                                                         0.099466       0.017325
+                          1       8    5fxy2            10.077428      -1.045795
+                                                         5.847736       1.382114
+                                                         2.494033       0.147734
+                                                         0.988355       0.587859
+                                                         0.344978       0.010555
+                                                         0.099466       0.017325
+                          1       8    5fxyz            10.077428      -1.811371
+                                                         5.847736       2.393892
+                                                         2.494033       0.255883
+                                                         0.988355       1.018201
+                                                         0.344978       0.018282
+                                                         0.099466       0.030008
+                          1       8    5fxz2            10.077428      -1.045795
+                                                         5.847736       1.382114
+                                                         2.494033       0.147734
+                                                         0.988355       0.587859
+                                                         0.344978       0.010555
+                                                         0.099466       0.017325
+                          1       8    5fy3             10.077428      -0.467694
+                                                         5.847736       0.618100
+                                                         2.494033       0.066069
+                                                         0.988355       0.262898
+                                                         0.344978       0.004720
+                                                         0.099466       0.007748
+                          1       8    5fy2z            10.077428      -1.045795
+                                                         5.847736       1.382114
+                                                         2.494033       0.147734
+                                                         0.988355       0.587859
+                                                         0.344978       0.010555
+                                                         0.099466       0.017325
+                          1       8    5fyz2            10.077428      -1.045795
+                                                         5.847736       1.382114
+                                                         2.494033       0.147734
+                                                         0.988355       0.587859
+                                                         0.344978       0.010555
+                                                         0.099466       0.017325
+                          1       8    5fz3             10.077428      -0.467694
+                                                         5.847736       0.618100
+                                                         2.494033       0.066069
+                                                         0.988355       0.262898
+                                                         0.344978       0.004720
+                                                         0.099466       0.007748
+
+       Atomic covalent radius [Angstrom]:                                  1.150
+
+       Atomic van der Waals radius [Angstrom]:                             1.630
+
+     GTH Potential information for                                   GTH-PBE-q18
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:               4.081633
+       Electronic configuration (s p d ...):                           4   6   8
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.350000    2.102166    0.648484
+
+       Parameters of the non-local part of the GTH pseudopotential:
+
+                   l      r(l)      h(i,j,l)
+
+                   0    0.261295    0.622658    9.970227
+                                    9.970227  -12.871507
+                   1    0.224253  -11.142708   12.429566
+                                   12.429566  -14.706861
+                   2    0.215348  -12.628146
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                         16
+                             - Shell sets:                                    16
+                             - Shells:                                       128
+                             - Primitive Cartesian functions:                 96
+                             - Cartesian basis functions:                    496
+                             - Spherical basis functions:                    416
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      3
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 Ni   28     -0.000000      0.000000      2.035099  18.0000  58.6934
+      2    1 Ni   28      2.492480      0.000000      2.035099  18.0000  58.6934
+      3    1 Ni   28     -1.246240      2.158551      2.035099  18.0000  58.6934
+      4    1 Ni   28      1.246240      2.158551      2.035099  18.0000  58.6934
+      5    1 Ni   28      1.246238      0.719518      4.070198  18.0000  58.6934
+      6    1 Ni   28      3.738718      0.719518      4.070198  18.0000  58.6934
+      7    1 Ni   28     -0.000002      2.878069      4.070198  18.0000  58.6934
+      8    1 Ni   28      2.492478      2.878069      4.070198  18.0000  58.6934
+      9    1 Ni   28      0.000002      1.439033      6.105297  18.0000  58.6934
+     10    1 Ni   28      2.492482      1.439033      6.105297  18.0000  58.6934
+     11    1 Ni   28     -1.246238      3.597584      6.105297  18.0000  58.6934
+     12    1 Ni   28      1.246242      3.597584      6.105297  18.0000  58.6934
+     13    1 Ni   28      0.000000      0.000000      8.140396  18.0000  58.6934
+     14    1 Ni   28      2.492480      0.000000      8.140396  18.0000  58.6934
+     15    1 Ni   28     -1.246240      2.158551      8.140396  18.0000  58.6934
+     16    1 Ni   28      1.246240      2.158551      8.140396  18.0000  58.6934
+
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             300
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                        50   50
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        Smear method:                                FERMI_DIRAC
+                        Electronic temperature [K]:                        500.0
+                        Electronic temperature [a.u.]:                  1.58E-03
+                        Accuracy threshold:                             1.00E-10
+                        --------------------------------------------------------
+                        No outer SCF
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Grid distributed over                                    16 processors
+ PW_GRID| Real space group dimensions                                    16    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                    200.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -30      29                Points:          60
+ PW_GRID|   Bounds   2            -30      29                Points:          60
+ PW_GRID|   Bounds   3           -112     112                Points:         225
+ PW_GRID| Volume element (a.u.^3)  0.3252E-02     Volume (a.u.^3)      2634.4955
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                            50625.0       50640       50580
+ PW_GRID|   G-Rays                                 843.8         844         843
+ PW_GRID|   Real Space Points                    50625.0       54000       40500
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                    16 processors
+ PW_GRID| Real space group dimensions                                    16    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     66.7
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -18      17                Points:          36
+ PW_GRID|   Bounds   2            -18      17                Points:          36
+ PW_GRID|   Bounds   3            -62      62                Points:         125
+ PW_GRID| Volume element (a.u.^3)  0.1626E-01     Volume (a.u.^3)      2634.4955
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                            10125.0       10332        9972
+ PW_GRID|   G-Rays                                 281.2         287         277
+ PW_GRID|   Real Space Points                    10125.0       13500        9000
+
+ PW_GRID| Information for grid number                                          3
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                    16 processors
+ PW_GRID| Real space group dimensions                                    16    1
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                     22.2
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -10       9                Points:          20
+ PW_GRID|   Bounds   2            -10       9                Points:          20
+ PW_GRID|   Bounds   3            -37      37                Points:          75
+ PW_GRID| Volume element (a.u.^3)  0.8782E-01     Volume (a.u.^3)      2634.4955
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                             1875.0        1920        1820
+ PW_GRID|   G-Rays                                  93.8          96          91
+ PW_GRID|   Real Space Points                     1875.0        3000        1500
+
+ PW_GRID| Information for grid number                                          4
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Grid distributed over                                    16 processors
+ PW_GRID| Real space group dimensions                                     4    4
+ PW_GRID| the grid is blocked:                                                NO
+ PW_GRID| Cutoff [a.u.]                                                      7.4
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -6       5                Points:          12
+ PW_GRID|   Bounds   2             -6       5                Points:          12
+ PW_GRID|   Bounds   3            -22      22                Points:          45
+ PW_GRID| Volume element (a.u.^3)  0.4066         Volume (a.u.^3)      2634.4955
+ PW_GRID| Grid span                                                    FULLSPACE
+ PW_GRID|   Distribution                         Average         Max         Min
+ PW_GRID|   G-Vectors                              405.0         444         360
+ PW_GRID|   G-Rays                                  33.8          37          30
+ PW_GRID|   Real Space Points                      405.0         405         405
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ *** WARNING in pw_env_methods.F:758 :: The selected periodicities in the ***
+ *** sections &CELL and &POISSON do not match                             ***
+
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -30      29                Points:          60
+ RS_GRID|   Bounds   2            -30      29                Points:          60
+ RS_GRID|   Bounds   3           -112     112                Points:         225
+ RS_GRID| Real space distribution over                                 16 groups
+ RS_GRID| Real space distribution along direction                              3
+ RS_GRID| Border size                                                         40
+ RS_GRID|   Distribution                         Average         Max         Min
+ RS_GRID|   Planes                                  94.1          95          94
+
+ RS_GRID| Information for grid number                                          2
+ RS_GRID|   Bounds   1            -18      17                Points:          36
+ RS_GRID|   Bounds   2            -18      17                Points:          36
+ RS_GRID|   Bounds   3            -62      62                Points:         125
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          3
+ RS_GRID|   Bounds   1            -10       9                Points:          20
+ RS_GRID|   Bounds   2            -10       9                Points:          20
+ RS_GRID|   Bounds   3            -37      37                Points:          75
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ RS_GRID| Information for grid number                                          4
+ RS_GRID|   Bounds   1             -6       5                Points:          12
+ RS_GRID|   Bounds   2             -6       5                Points:          12
+ RS_GRID|   Bounds   3            -22      22                Points:          45
+ RS_GRID| Real space fully replicated
+ RS_GRID| Group size                                                           1
+
+ Extrapolation method: initial_guess
+
+ Atomic guess: The first density matrix is obtained in terms of atomic orbitals
+               and electronic configurations assigned to each atomic kind
+
+ Guess for atomic kind: Ni
+
+ Electronic structure
+    Total number of core electrons                                         10.00
+    Total number of valence electrons                                      18.00
+    Total number of electrons                                              28.00
+    Multiplicity                                                   not specified
+    S   [  2.00  2.00] 2.00  2.00
+    P   [  6.00] 6.00
+    D      8.00
+
+
+ *******************************************************************************
+                  Iteration          Convergence                     Energy [au]
+ *******************************************************************************
+                          1         25.0205                    -130.456289337508
+                          2         1.81396                    -166.764538203879
+                          3         2.23982                    -168.267972826300
+                          4        0.761240                    -168.558216753419
+                          5        0.446403E-01                -168.608687897195
+                          6        0.439926E-03                -168.608911804653
+                          7        0.665032E-04                -168.608911863590
+                          8        0.425224E-04                -168.608911863872
+                          9        0.348721E-06                -168.608911864068
+
+ Energy components [Hartree]           Total Energy ::         -168.608911864068
+                                        Band Energy ::          -26.567542456190
+                                     Kinetic Energy ::           97.300468534829
+                                   Potential Energy ::         -265.909380398898
+                                      Virial (-V/T) ::            2.732868447635
+                                        Core Energy ::         -299.564326368476
+                                          XC Energy ::          -16.221888365254
+                                     Coulomb Energy ::          147.177302869662
+                       Total Pseudopotential Energy ::         -396.951135156442
+                       Local Pseudopotential Energy ::         -362.641661692493
+                    Nonlocal Pseudopotential Energy ::          -34.309473463950
+                                        Confinement ::            0.863402531366
+
+ Orbital energies  State     L     Occupation   Energy[a.u.]          Energy[eV]
+
+                       1     0          2.000      -4.157151         -113.121831
+                       2     0          2.000      -0.178946           -4.869372
+
+                       1     1          6.000      -2.563643          -69.760273
+
+                       1     2          8.000      -0.314186           -8.549444
+
+
+ Total Electron Density at R=0:                                         0.030437
+
+ Spin 1
+ Re-scaling the density matrix to get the right number of electrons for spin 1
+                  # Electrons              Trace(P)               Scaling factor
+                          160               145.222                        1.102
+
+ Spin 2
+ Re-scaling the density matrix to get the right number of electrons for spin 2
+                  # Electrons              Trace(P)               Scaling factor
+                          128               145.222                        0.881
+
+ Spin 1
+
+ Number of electrons:                                                        160
+ Number of occupied orbitals:                                                160
+ Number of molecular orbitals:                                               210
+
+ Spin 2
+
+ Number of electrons:                                                        128
+ Number of occupied orbitals:                                                128
+ Number of molecular orbitals:                                               178
+
+ Number of orbital functions:                                                416
+ Number of independent orbital functions:                                    416
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.20E+00    0.4     1.00900914     -2713.5891122453 -2.71E+03
+     2 Broy./Diag. 0.20E+00    0.6     0.38182355     -2616.2335434972  9.74E+01
+     3 Broy./Diag. 0.20E+00    0.6     0.44968716     -2705.9333326783 -8.97E+01
+     4 Broy./Diag. 0.20E+00    0.6     0.35554001     -2719.1565065460 -1.32E+01
+     5 Broy./Diag. 0.20E+00    0.6     0.34203789     -2688.6219513139  3.05E+01
+     6 Broy./Diag. 0.20E+00    0.6     0.41002830     -2701.2267109017 -1.26E+01
+     7 Broy./Diag. 0.20E+00    0.6     0.24850234     -2704.1040244767 -2.88E+00
+     8 Broy./Diag. 0.20E+00    0.8     0.17335599     -2706.1056864784 -2.00E+00
+     9 Broy./Diag. 0.20E+00    0.7     0.02524463     -2705.2511839967  8.55E-01
+    10 Broy./Diag. 0.20E+00    0.6     0.11855700     -2705.3426389688 -9.15E-02
+    11 Broy./Diag. 0.20E+00    0.6     0.06581542     -2707.6816910989 -2.34E+00
+    12 Broy./Diag. 0.20E+00    0.7     0.08589486     -2703.8608185899  3.82E+00
+    13 Broy./Diag. 0.20E+00    0.6     0.08905685     -2712.3754477180 -8.51E+00
+    14 Broy./Diag. 0.20E+00    0.7     0.02314390     -2705.9159535163  6.46E+00
+    15 Broy./Diag. 0.20E+00    0.7     0.06269753     -2705.9811293817 -6.52E-02
+    16 Broy./Diag. 0.20E+00    0.7     0.03898357     -2706.4906975027 -5.10E-01
+    17 Broy./Diag. 0.20E+00    0.8     0.05770318     -2706.3162311415  1.74E-01
+    18 Broy./Diag. 0.20E+00    0.7     0.01095284     -2706.7995879381 -4.83E-01
+    19 Broy./Diag. 0.20E+00    0.7     0.05017395     -2707.5770043832 -7.77E-01
+    20 Broy./Diag. 0.20E+00    0.7     0.01302234     -2707.9719551035 -3.95E-01
+    21 Broy./Diag. 0.20E+00    0.7     0.00294868     -2707.9089580604  6.30E-02
+    22 Broy./Diag. 0.20E+00    0.7     0.00375746     -2708.0358420885 -1.27E-01
+    23 Broy./Diag. 0.20E+00    0.7     0.00063491     -2708.0110887866  2.48E-02
+    24 Broy./Diag. 0.20E+00    0.7     0.00098294     -2708.0055257849  5.56E-03
+    25 Broy./Diag. 0.20E+00    0.7     0.00691567     -2707.9954936561  1.00E-02
+    26 Broy./Diag. 0.20E+00    0.7     0.00848052     -2707.9515856900  4.39E-02
+    27 Broy./Diag. 0.20E+00    0.7     0.00275655     -2707.9592432414 -7.66E-03
+    28 Broy./Diag. 0.20E+00    0.7     0.00289299     -2707.9666238330 -7.38E-03
+    29 Broy./Diag. 0.20E+00    0.7     0.00145962     -2707.9741511028 -7.53E-03
+    30 Broy./Diag. 0.20E+00    0.8     0.00169705     -2707.9775907714 -3.44E-03
+    31 Broy./Diag. 0.20E+00    0.7     0.00069456     -2707.9850566427 -7.47E-03
+    32 Broy./Diag. 0.20E+00    0.7     0.00058412     -2707.9884738399 -3.42E-03
+    33 Broy./Diag. 0.20E+00    0.8     0.00110284     -2707.9912374504 -2.76E-03
+    34 Broy./Diag. 0.20E+00    0.8     0.00102264     -2707.9887600398  2.48E-03
+    35 Broy./Diag. 0.20E+00    0.8     0.00203667     -2707.9983555613 -9.60E-03
+    36 Broy./Diag. 0.20E+00    0.8     0.00244942     -2708.0428989127 -4.45E-02
+    37 Broy./Diag. 0.20E+00    0.8     0.00206420     -2708.0675626310 -2.47E-02
+    38 Broy./Diag. 0.20E+00    0.8     0.00383529     -2708.0558392351  1.17E-02
+    39 Broy./Diag. 0.20E+00    0.8     0.00150231     -2708.0557805538  5.87E-05
+    40 Broy./Diag. 0.20E+00    0.8     0.00156991     -2708.0561149993 -3.34E-04
+    41 Broy./Diag. 0.20E+00    0.8     0.00088045     -2708.0646172711 -8.50E-03
+    42 Broy./Diag. 0.20E+00    0.8     0.00034807     -2708.0752762302 -1.07E-02
+    43 Broy./Diag. 0.20E+00    0.8     0.00099274     -2708.0750208807  2.55E-04
+    44 Broy./Diag. 0.20E+00    0.8     0.00262902     -2708.0802928524 -5.27E-03
+    45 Broy./Diag. 0.20E+00    0.8     0.00093216     -2708.0902840863 -9.99E-03
+    46 Broy./Diag. 0.20E+00    0.8     0.00024375     -2708.0884284522  1.86E-03
+    47 Broy./Diag. 0.20E+00    0.8     0.00114701     -2708.0914261763 -3.00E-03
+    48 Broy./Diag. 0.20E+00    0.8     0.00162604     -2708.0929937480 -1.57E-03
+    49 Broy./Diag. 0.20E+00    0.8     0.00119427     -2708.0925544570  4.39E-04
+    50 Broy./Diag. 0.20E+00    0.8     0.00180607     -2708.0916625738  8.92E-04
+    51 Broy./Diag. 0.20E+00   47.9     0.00008639     -2708.0936208779 -1.96E-03
+    52 Broy./Diag. 0.20E+00   54.6     0.00020646     -2708.0937822549 -1.61E-04
+    53 Broy./Diag. 0.20E+00    1.5     0.00073898     -2708.0931288250  6.53E-04
+    54 Broy./Diag. 0.20E+00    0.8     0.00112740     -2708.0933825944 -2.54E-04
+    55 Broy./Diag. 0.20E+00    0.8     0.00341168     -2708.0937444455 -3.62E-04
+    56 Broy./Diag. 0.20E+00    0.8     0.00200127     -2708.0954703504 -1.73E-03
+    57 Broy./Diag. 0.20E+00    0.8     0.00151153     -2708.0977986822 -2.33E-03
+    58 Broy./Diag. 0.20E+00    0.8     0.00034431     -2708.0988377818 -1.04E-03
+    59 Broy./Diag. 0.20E+00    0.8     0.00117767     -2708.0990984235 -2.61E-04
+    60 Broy./Diag. 0.20E+00    0.8     0.00101071     -2708.0990185093  7.99E-05
+    61 Broy./Diag. 0.20E+00    0.8     0.00098147     -2708.0990595922 -4.11E-05
+    62 Broy./Diag. 0.20E+00    0.8     0.00032377     -2708.0997123605 -6.53E-04
+    63 Broy./Diag. 0.20E+00    0.8     0.00013777     -2708.0995966268  1.16E-04
+    64 Broy./Diag. 0.20E+00    1.2     0.00031295     -2708.0997631224 -1.66E-04
+    65 Broy./Diag. 0.20E+00    0.8     0.00053722     -2708.1004832268 -7.20E-04
+    66 Broy./Diag. 0.20E+00    0.8     0.00026461     -2708.1008806561 -3.97E-04
+    67 Broy./Diag. 0.20E+00    0.8     0.00004569     -2708.1012997879 -4.19E-04
+    68 Broy./Diag. 0.20E+00    0.8     0.00014155     -2708.1013811450 -8.14E-05
+    69 Broy./Diag. 0.20E+00    0.8     0.00010873     -2708.1012629024  1.18E-04
+    70 Broy./Diag. 0.20E+00    0.8     0.00019489     -2708.1013945371 -1.32E-04
+    71 Broy./Diag. 0.20E+00    0.8     0.00034370     -2708.1018716536 -4.77E-04
+    72 Broy./Diag. 0.20E+00    0.8     0.00074807     -2708.1017800107  9.16E-05
+    73 Broy./Diag. 0.20E+00    0.8     0.00046587     -2708.1018011542 -2.11E-05
+    74 Broy./Diag. 0.20E+00    0.8     0.00032082     -2708.1018408540 -3.97E-05
+    75 Broy./Diag. 0.20E+00    0.8     0.00007228     -2708.1019937584 -1.53E-04
+    76 Broy./Diag. 0.20E+00    0.8     0.00022150     -2708.1017291260  2.65E-04
+    77 Broy./Diag. 0.20E+00    0.8     0.00016723     -2708.1017553475 -2.62E-05
+    78 Broy./Diag. 0.20E+00    1.3     0.00017451     -2708.1018536512 -9.83E-05
+    79 Broy./Diag. 0.20E+00    0.8     0.00017221     -2708.1020355643 -1.82E-04
+    80 Broy./Diag. 0.20E+00    0.8     0.00036986     -2708.1020278007  7.76E-06
+    81 Broy./Diag. 0.20E+00    1.3     0.00007399     -2708.1019696287  5.82E-05
+    82 Broy./Diag. 0.20E+00    0.8     0.00022440     -2708.1021266240 -1.57E-04
+    83 Broy./Diag. 0.20E+00    0.8     0.00018761     -2708.1021811467 -5.45E-05
+    84 Broy./Diag. 0.20E+00    0.8     0.00027994     -2708.1023192379 -1.38E-04
+    85 Broy./Diag. 0.20E+00    0.8     0.00007286     -2708.1020701018  2.49E-04
+    86 Broy./Diag. 0.20E+00    0.8     0.00004800     -2708.1020749636 -4.86E-06
+    87 Broy./Diag. 0.20E+00    0.8     0.00013688     -2708.1021503538 -7.54E-05
+    88 Broy./Diag. 0.20E+00    0.8     0.00012827     -2708.1019360791  2.14E-04
+    89 Broy./Diag. 0.20E+00    2.0     0.00013647     -2708.1018785973  5.75E-05
+    90 Broy./Diag. 0.20E+00    0.8     0.00006838     -2708.1013966352  4.82E-04
+    91 Broy./Diag. 0.20E+00    0.8     0.00005534     -2708.1011462024  2.50E-04
+    92 Broy./Diag. 0.20E+00    0.8     0.00007472     -2708.1010532044  9.30E-05
+    93 Broy./Diag. 0.20E+00    0.8     0.00025133     -2708.1010022341  5.10E-05
+    94 Broy./Diag. 0.20E+00    0.8     0.00009439     -2708.1009382987  6.39E-05
+    95 Broy./Diag. 0.20E+00    0.8     0.00013482     -2708.1008572955  8.10E-05
+    96 Broy./Diag. 0.20E+00    0.8     0.00005541     -2708.1008637173 -6.42E-06
+    97 Broy./Diag. 0.20E+00    3.2     0.00019887     -2708.1008694563 -5.74E-06
+    98 Broy./Diag. 0.20E+00    0.8     0.00009100     -2708.1007918829  7.76E-05
+    99 Broy./Diag. 0.20E+00    0.8     0.00022775     -2708.1008101435 -1.83E-05
+   100 Broy./Diag. 0.20E+00    0.8     0.00010428     -2708.1009597466 -1.50E-04
+   101 Broy./Diag. 0.20E+00    0.8     0.00045038     -2708.1009544718  5.27E-06
+   102 Broy./Diag. 0.20E+00    0.8     0.00039111     -2708.1004177770  5.37E-04
+   103 Broy./Diag. 0.20E+00    0.8     0.00042308     -2708.1000863033  3.31E-04
+   104 Broy./Diag. 0.20E+00    0.8     0.00048251     -2708.1002691852 -1.83E-04
+   105 Broy./Diag. 0.20E+00    0.8     0.00029393     -2708.0998237656  4.45E-04
+   106 Broy./Diag. 0.20E+00    0.8     0.00013834     -2708.1000401632 -2.16E-04
+   107 Broy./Diag. 0.20E+00    0.8     0.00003648     -2708.0997974827  2.43E-04
+   108 Broy./Diag. 0.20E+00    0.8     0.00016705     -2708.0997450481  5.24E-05
+   109 Broy./Diag. 0.20E+00    0.8     0.00016510     -2708.0997543171 -9.27E-06
+   110 Broy./Diag. 0.20E+00    0.8     0.00010368     -2708.0998709309 -1.17E-04
+   111 Broy./Diag. 0.20E+00    0.8     0.00003839     -2708.0997803263  9.06E-05
+   112 Broy./Diag. 0.20E+00    0.8     0.00003227     -2708.0997310653  4.93E-05
+   113 Broy./Diag. 0.20E+00    0.8     0.00003006     -2708.0997423435 -1.13E-05
+   114 Broy./Diag. 0.20E+00    0.8     0.00005101     -2708.0997372241  5.12E-06
+   115 Broy./Diag. 0.20E+00    0.8     0.00007011     -2708.0997837134 -4.65E-05
+   116 Broy./Diag. 0.20E+00    0.8     0.00012018     -2708.0998428436 -5.91E-05
+   117 Broy./Diag. 0.20E+00    0.8     0.00014518     -2708.0997463372  9.65E-05
+   118 Broy./Diag. 0.20E+00   96.0     0.00003965     -2708.0994702922  2.76E-04
+   119 Broy./Diag. 0.20E+00    7.2     0.00017134     -2708.0993959253  7.44E-05
+   120 Broy./Diag. 0.20E+00    0.8     0.00008194     -2708.0995889396 -1.93E-04
+   121 Broy./Diag. 0.20E+00    0.8     0.00004993     -2708.0995608941  2.80E-05
+   122 Broy./Diag. 0.20E+00    0.8     0.00002003     -2708.0996112960 -5.04E-05
+   123 Broy./Diag. 0.20E+00    0.8     0.00002118     -2708.0995734983  3.78E-05
+   124 Broy./Diag. 0.20E+00    0.8     0.00002553     -2708.0996297412 -5.62E-05
+   125 Broy./Diag. 0.20E+00    0.8     0.00001912     -2708.0995909724  3.88E-05
+   126 Broy./Diag. 0.20E+00    1.6     0.00002149     -2708.0995645608  2.64E-05
+   127 Broy./Diag. 0.20E+00    0.8     0.00002194     -2708.0995328850  3.17E-05
+   128 Broy./Diag. 0.20E+00    0.8     0.00003575     -2708.0995303749  2.51E-06
+   129 Broy./Diag. 0.20E+00    0.8     0.00007385     -2708.0995092200  2.12E-05
+   130 Broy./Diag. 0.20E+00    0.8     0.00002233     -2708.0995560775 -4.69E-05
+   131 Broy./Diag. 0.20E+00    0.8     0.00004473     -2708.0995378245  1.83E-05
+   132 Broy./Diag. 0.20E+00    0.8     0.00004055     -2708.0994958852  4.19E-05
+   133 Broy./Diag. 0.20E+00    0.8     0.00009776     -2708.0994791630  1.67E-05
+   134 Broy./Diag. 0.20E+00    0.8     0.00011063     -2708.0994700442  9.12E-06
+   135 Broy./Diag. 0.20E+00    0.8     0.00009080     -2708.0994556317  1.44E-05
+   136 Broy./Diag. 0.20E+00    0.8     0.00004173     -2708.0994929083 -3.73E-05
+   137 Broy./Diag. 0.20E+00    0.8     0.00004489     -2708.0995392223 -4.63E-05
+   138 Broy./Diag. 0.20E+00    0.8     0.00004933     -2708.0994920246  4.72E-05
+   139 Broy./Diag. 0.20E+00    0.8     0.00002800     -2708.0994429752  4.90E-05
+   140 Broy./Diag. 0.20E+00    0.8     0.00002487     -2708.0994620174 -1.90E-05
+   141 Broy./Diag. 0.20E+00    0.8     0.00010920     -2708.0994575709  4.45E-06
+   142 Broy./Diag. 0.20E+00    0.8     0.00005892     -2708.0995325064 -7.49E-05
+   143 Broy./Diag. 0.20E+00    0.8     0.00006436     -2708.0994970037  3.55E-05
+   144 Broy./Diag. 0.20E+00    0.8     0.00003378     -2708.0995011426 -4.14E-06
+   145 Broy./Diag. 0.20E+00    0.8     0.00002490     -2708.0994788086  2.23E-05
+   146 Broy./Diag. 0.20E+00    0.8     0.00000835     -2708.0994726436  6.16E-06
+   147 Broy./Diag. 0.20E+00    1.7     0.00005689     -2708.0994993412 -2.67E-05
+   148 Broy./Diag. 0.20E+00    0.8     0.00003224     -2708.0994998353 -4.94E-07
+   149 Broy./Diag. 0.20E+00    0.8     0.00005914     -2708.0994848848  1.50E-05
+   150 Broy./Diag. 0.20E+00    0.8     0.00004433     -2708.0995785775 -9.37E-05
+   151 Broy./Diag. 0.20E+00    0.8     0.00006842     -2708.0996117607 -3.32E-05
+   152 Broy./Diag. 0.20E+00    0.8     0.00007433     -2708.0997057216 -9.40E-05
+   153 Broy./Diag. 0.20E+00    0.8     0.00002193     -2708.0997914211 -8.57E-05
+   154 Broy./Diag. 0.20E+00    0.8     0.00000260     -2708.0997715809  1.98E-05
+   155 Broy./Diag. 0.20E+00    0.8     0.00003033     -2708.0997822582 -1.07E-05
+   156 Broy./Diag. 0.20E+00    0.8     0.00003854     -2708.0997637319  1.85E-05
+   157 Broy./Diag. 0.20E+00    0.8     0.00003547     -2708.0997558480  7.88E-06
+   158 Broy./Diag. 0.20E+00    0.8     0.00006097     -2708.0997648686 -9.02E-06
+   159 Broy./Diag. 0.20E+00    0.8     0.00004620     -2708.0997497110  1.52E-05
+   160 Broy./Diag. 0.20E+00    0.8     0.00004538     -2708.0997886721 -3.90E-05
+   161 Broy./Diag. 0.20E+00    0.8     0.00003352     -2708.0997287816  5.99E-05
+   162 Broy./Diag. 0.20E+00    0.8     0.00001910     -2708.0997584087 -2.96E-05
+   163 Broy./Diag. 0.20E+00    0.8     0.00000641     -2708.0997651195 -6.71E-06
+   164 Broy./Diag. 0.20E+00    0.8     0.00002376     -2708.0997558694  9.25E-06
+   165 Broy./Diag. 0.20E+00    0.8     0.00002129     -2708.0997471798  8.69E-06
+   166 Broy./Diag. 0.20E+00    2.4     0.00002339     -2708.0997742217 -2.70E-05
+   167 Broy./Diag. 0.20E+00    0.8     0.00002471     -2708.0997951648 -2.09E-05
+   168 Broy./Diag. 0.20E+00    0.8     0.00002756     -2708.0998288735 -3.37E-05
+   169 Broy./Diag. 0.20E+00    0.8     0.00001198     -2708.0998092815  1.96E-05
+   170 Broy./Diag. 0.20E+00    0.8     0.00001221     -2708.0998105284 -1.25E-06
+   171 Broy./Diag. 0.20E+00    1.5     0.00000587     -2708.0997876308  2.29E-05
+   172 Broy./Diag. 0.20E+00    0.8     0.00002544     -2708.0997908602 -3.23E-06
+   173 Broy./Diag. 0.20E+00    0.8     0.00001462     -2708.0998146599 -2.38E-05
+   174 Broy./Diag. 0.20E+00    0.8     0.00003933     -2708.0998457977 -3.11E-05
+   175 Broy./Diag. 0.20E+00    0.8     0.00007774     -2708.0998521876 -6.39E-06
+   176 Broy./Diag. 0.20E+00    0.8     0.00002670     -2708.0998868875 -3.47E-05
+   177 Broy./Diag. 0.20E+00    0.8     0.00002399     -2708.0998951219 -8.23E-06
+   178 Broy./Diag. 0.20E+00    0.8     0.00000387     -2708.0998921668  2.96E-06
+   179 Broy./Diag. 0.20E+00    0.8     0.00000659     -2708.0998915124  6.54E-07
+   180 Broy./Diag. 0.20E+00    0.8     0.00000699     -2708.0998899596  1.55E-06
+   181 Broy./Diag. 0.20E+00    0.8     0.00000844     -2708.0998837707  6.19E-06
+   182 Broy./Diag. 0.20E+00    0.8     0.00000560     -2708.0998860985 -2.33E-06
+   183 Broy./Diag. 0.20E+00    0.8     0.00000148     -2708.0998931469 -7.05E-06
+   184 Broy./Diag. 0.20E+00    0.8     0.00000419     -2708.0998868667  6.28E-06
+   185 Broy./Diag. 0.20E+00    0.8     0.00000329     -2708.0998953373 -8.47E-06
+   186 Broy./Diag. 0.20E+00    0.8     0.00001073     -2708.0998968773 -1.54E-06
+   187 Broy./Diag. 0.20E+00    0.8     0.00000329     -2708.0998977443 -8.67E-07
+   188 Broy./Diag. 0.20E+00    0.8     0.00000722     -2708.0998990063 -1.26E-06
+   189 Broy./Diag. 0.20E+00    0.8     0.00001056     -2708.0998986817  3.25E-07
+   190 Broy./Diag. 0.20E+00    0.8     0.00001382     -2708.0998908048  7.88E-06
+   191 Broy./Diag. 0.20E+00    0.8     0.00001463     -2708.0998935925 -2.79E-06
+   192 Broy./Diag. 0.20E+00    0.8     0.00001305     -2708.0998993919 -5.80E-06
+   193 Broy./Diag. 0.20E+00    0.8     0.00000288     -2708.0998967181  2.67E-06
+   194 Broy./Diag. 0.20E+00    0.8     0.00000553     -2708.0998998129 -3.09E-06
+   195 Broy./Diag. 0.20E+00    0.8     0.00001836     -2708.0998941181  5.69E-06
+   196 Broy./Diag. 0.20E+00    0.8     0.00001533     -2708.0998766596  1.75E-05
+   197 Broy./Diag. 0.20E+00    0.8     0.00003368     -2708.0999021173 -2.55E-05
+   198 Broy./Diag. 0.20E+00    0.8     0.00003089     -2708.0999087106 -6.59E-06
+   199 Broy./Diag. 0.20E+00    0.8     0.00001826     -2708.0999272307 -1.85E-05
+   200 Broy./Diag. 0.20E+00    0.8     0.00001096     -2708.0999317405 -4.51E-06
+   201 Broy./Diag. 0.20E+00    0.8     0.00002510     -2708.0999243198  7.42E-06
+   202 Broy./Diag. 0.20E+00    0.8     0.00006474     -2708.0999213866  2.93E-06
+   203 Broy./Diag. 0.20E+00    0.8     0.00002586     -2708.0999227841 -1.40E-06
+   204 Broy./Diag. 0.20E+00    0.8     0.00002513     -2708.0999306885 -7.90E-06
+   205 Broy./Diag. 0.20E+00    0.8     0.00001095     -2708.0999351997 -4.51E-06
+   206 Broy./Diag. 0.20E+00    0.8     0.00000310     -2708.0999378902 -2.69E-06
+   207 Broy./Diag. 0.20E+00    0.8     0.00000761     -2708.0999360327  1.86E-06
+   208 Broy./Diag. 0.20E+00    0.8     0.00001313     -2708.0999212329  1.48E-05
+   209 Broy./Diag. 0.20E+00    0.8     0.00001121     -2708.0999098551  1.14E-05
+   210 Broy./Diag. 0.20E+00    0.9     0.00001927     -2708.0998958400  1.40E-05
+   211 Broy./Diag. 0.20E+00    0.8     0.00004366     -2708.0998949409  8.99E-07
+   212 Broy./Diag. 0.20E+00    0.8     0.00001108     -2708.0998848507  1.01E-05
+   213 Broy./Diag. 0.20E+00    0.8     0.00001387     -2708.0998827327  2.12E-06
+   214 Broy./Diag. 0.20E+00    0.8     0.00001130     -2708.0998869639 -4.23E-06
+   215 Broy./Diag. 0.20E+00    0.8     0.00001094     -2708.0998838140  3.15E-06
+   216 Broy./Diag. 0.20E+00    0.8     0.00001353     -2708.0998795144  4.30E-06
+   217 Broy./Diag. 0.20E+00    0.8     0.00000339     -2708.0998742429  5.27E-06
+   218 Broy./Diag. 0.20E+00    0.8     0.00000908     -2708.0998772031 -2.96E-06
+   219 Broy./Diag. 0.20E+00    0.8     0.00000660     -2708.0998744356  2.77E-06
+   220 Broy./Diag. 0.20E+00    0.8     0.00000843     -2708.0998746184 -1.83E-07
+   221 Broy./Diag. 0.20E+00    0.8     0.00000081     -2708.0998778946 -3.28E-06
+
+  *** SCF run converged in   221 steps ***
+
+
+  Electronic density on regular grids:       -287.9999999960        0.0000000040
+  Core density on regular grids:              287.9999999999       -0.0000000001
+  Total charge density on r-space grids:        0.0000000039
+  Total charge density g-space grids:           0.0000000039
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:              -4178.22685873081355
+  Core Hamiltonian energy:                                   1172.42766632049575
+  Hartree energy:                                             568.99251762532242
+  Exchange-correlation energy:                               -271.28215974590535
+  Electronic entropic energy:                                  -0.01104336443021
+  Fermi energy:                                                 0.11125117022356
+
+  Total energy:                                             -2708.09987789461957
+  Total energy (extrapolated to T->0):                      -2708.09435621240436
+
+  Integrated spin density:                                          8.2095681742
+  Integrated absolute spin density:                                15.0649473183
+  Ideal and single determinant S**2 :                   20.954036      23.221312
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population (alpha,beta) Net charge  Spin moment
+       1     Ni       1         9.258754     8.731932     0.009314     0.526822
+       2     Ni       1         9.258752     8.731946     0.009302     0.526807
+       3     Ni       1         9.258751     8.731968     0.009280     0.526783
+       4     Ni       1         9.258753     8.731925     0.009321     0.526828
+       5     Ni       1         9.252640     8.756929    -0.009569     0.495712
+       6     Ni       1         9.252640     8.756958    -0.009598     0.495682
+       7     Ni       1         9.252641     8.756938    -0.009579     0.495703
+       8     Ni       1         9.252639     8.756960    -0.009599     0.495679
+       9     Ni       1         9.253778     8.755260    -0.009038     0.498518
+      10     Ni       1         9.253776     8.755269    -0.009045     0.498507
+      11     Ni       1         9.253778     8.755257    -0.009035     0.498521
+      12     Ni       1         9.253777     8.755272    -0.009048     0.498505
+      13     Ni       1         9.261027     8.729661     0.009313     0.531366
+      14     Ni       1         9.261025     8.729667     0.009308     0.531358
+      15     Ni       1         9.261026     8.729641     0.009333     0.531386
+      16     Ni       1         9.261025     8.729635     0.009340     0.531390
+ # Total charge and spin      148.104784   139.895216    -0.000000     8.209568
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population       Spin moment  Net charge
+      1       Ni     1      18.000    9.257   8.742            0.516      0.001
+      2       Ni     1      18.000    9.257   8.742            0.516      0.001
+      3       Ni     1      18.000    9.257   8.742            0.516      0.001
+      4       Ni     1      18.000    9.257   8.742            0.516      0.001
+      5       Ni     1      18.000    9.254   8.747            0.507     -0.001
+      6       Ni     1      18.000    9.254   8.747            0.507     -0.001
+      7       Ni     1      18.000    9.254   8.747            0.507     -0.001
+      8       Ni     1      18.000    9.254   8.747            0.507     -0.001
+      9       Ni     1      18.000    9.255   8.746            0.510     -0.001
+     10       Ni     1      18.000    9.255   8.746            0.510     -0.001
+     11       Ni     1      18.000    9.255   8.746            0.510     -0.001
+     12       Ni     1      18.000    9.255   8.746            0.510     -0.001
+     13       Ni     1      18.000    9.260   8.739            0.520      0.001
+     14       Ni     1      18.000    9.260   8.739            0.520      0.001
+     15       Ni     1      18.000    9.260   8.739            0.521      0.001
+     16       Ni     1      18.000    9.260   8.739            0.521      0.001
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]          -2708.099877894619567
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops    26 x    18 x    26              6230016       0.0%    100.0%      0.0%     
+ flops    26 x    32 x    26             55377920       0.0%    100.0%      0.0%     
+ flops    26 x    26 x    32           3901028352       0.0%    100.0%      0.0%     
+ flops    26 x    26 x    50           4063571200       0.0%    100.0%      0.0%     
+ flops    26 x    26 x    64           7802056704       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                        15.828264E+09       0.0%    100.0%      0.0%
+ flops max/rank                      1.164851E+09       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                             241984       0.0%    100.0%      0.0%
+ number of processed stacks                 56736       0.0%    100.0%      0.0%
+ average stack size                                     0.0       4.3       0.0
+ marketing flops                    23.314450E+09
+ -------------------------------------------------------------------------------
+ # multiplications                            443
+ max memory usage/rank              18.444534E+09
+ # max total images/rank                        1
+ # max 3D layers                                1
+ # MPI messages exchanged                   42528
+ MPI messages size (bytes):
+  total size                         1.718147E+09
+  min size                          26.624000E+03
+  max size                          86.528000E+03
+  average size                      40.400359E+03
+ MPI breakdown and total messages size (bytes):
+             size <=      128                   0                        0
+       128 < size <=     8192                   0                        0
+      8192 < size <=    32768               15936                424280064
+     32768 < size <=   131072               26592               1293866496
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                6                     12.
+ MP_Allreduce         2242                      8.
+ MP_Alltoall          7088                  13846.
+ MP_ISend             7088                  16975.
+ MP_IRecv             7088                  13654.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 6     collocate general  CPU                                9835488      50.11%
+ 6     integrate general  CPU                                9791184      49.88%
+ 0     collocate general  CPU                                    512       0.00%
+ 0     integrate general  CPU                                    512       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                          16392     0.000     0.000    13.420    14.213
+ 1d_local                          9516     0.012     0.014     7.469     7.557
+ 2d_local                          6858     0.014     0.017     5.947     6.778
+ 1d_l_bw_o_60_843                  2873     1.682     6.760     1.682     6.760
+ 2d_l_bw_o_225_60_4                2873     3.447     4.881     3.447     4.881
+ 2d_l_fw_o_225_60_4                2213     1.323     1.781     1.323     1.781
+ 1d_l_fw_o_60_843                  2213     0.184     0.745     0.184     0.745
+ 2d_l_bw_o_125_36_2                 442     0.048     0.074     0.048     0.074
+ 2d_l_fw_o_125_36_2                 444     0.016     0.023     0.016     0.023
+ 1d_l_bw_o_36_278                   442     0.002     0.013     0.002     0.013
+ 1d_l_fw_o_36_278                   444     0.001     0.012     0.001     0.012
+ 2d_l_fw_o_75_20_1                  444     0.004     0.007     0.004     0.007
+ 2d_l_bw_o_75_20_1                  442     0.004     0.006     0.004     0.006
+ register_2d_local                    6     0.000     0.000     0.003     0.004
+ 1d_l_bw_o_45_9                     442     0.002     0.002     0.002     0.002
+ 1d_l_fw_o_45_9                     444     0.002     0.002     0.002     0.002
+ 1d_l_bw_o_12_33                    442     0.001     0.002     0.001     0.002
+ 1d_l_fw_o_20_96                    444     0.000     0.002     0.000     0.002
+ 1d_l_bw_o_20_96                    442     0.000     0.002     0.000     0.002
+ 1d_l_fw_o_12_33                    444     0.001     0.002     0.001     0.002
+ 1d_l_bw_o_12_32                    442     0.000     0.001     0.000     0.001
+ register_2d_l_fw_o_125_36_2          1     0.001     0.001     0.001     0.001
+ 1d_l_fw_o_12_32                    444     0.000     0.001     0.000     0.001
+ register_1d_local                   12     0.000     0.000     0.001     0.001
+ register_2d_l_fw_o_225_60_4          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_125_36_2          1     0.000     0.001     0.000     0.001
+ register_2d_l_bw_o_225_60_4          1     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_75_20_1           1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_75_20_1           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_278            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_278            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_60_843            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_45_9              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_60_843            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_45_9              1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_33             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_33             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_20_96             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_20_96             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_32             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_32             1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           4           5
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 442
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ count for grid        1:         120876          cutoff [a.u.]          200.00
+ count for grid        2:          25472          cutoff [a.u.]           66.67
+ count for grid        3:          17768          cutoff [a.u.]           22.22
+ count for grid        4:           8564          cutoff [a.u.]            7.41
+ total gridlevel count  :         172680
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                4
+ MP_Bcast              790                  56411.
+ MP_Allreduce         4955                    400.
+ MP_Sync               446
+ MP_Alltoall          9978                1810975.
+ MP_SendRecv         20422                  46442.
+ MP_ISendRecv        19890                  45080.
+ MP_Wait             43030
+ MP_comm_split         442
+ MP_ISend            19580                 123708.
+ MP_IRecv            19580                 123711.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ N. D. Mermin.
+ Phys. Rev. 137, A1441-A1443 (1965).
+ Thermal Properties of the Inhomogeneous Electron Gas.
+ https://doi.org/10.1103/PhysRev.137.A1441
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    2.154    4.145  390.297  392.269
+ qs_energies                          1  2.0    0.338    0.339  387.995  387.995
+ scf_env_do_scf                       1  3.0    0.178    0.179  386.739  386.739
+ scf_env_do_scf_inner_loop          221  4.0   31.020   45.922  386.561  386.561
+ qs_ks_update_qs_env                221  5.0    3.072    4.654  180.453  181.449
+ rebuild_ks_matrix                  221  6.0    2.536    2.537  140.590  140.593
+ qs_ks_build_kohn_sham_matrix       221  7.0   30.572   30.574  138.054  138.057
+ gspace_mixing                      220  5.0    6.040    6.061   86.791   86.791
+ sum_up_and_integrate               221  8.0    0.303    0.306   71.806   71.809
+ integrate_v_rspace                 442  9.0    6.448    6.465   71.416   71.426
+ broyden_mixing                     220  6.0   44.239   49.886   64.407   64.550
+ grid_integrate_task_list           442 10.0   40.186   61.393   40.186   61.393
+ qs_rho_update_rho_low              222  5.0    0.108    0.108   55.810   55.812
+ calculate_rho_elec                 444  6.0    0.103    0.114   55.702   55.705
+ grid_collocate_task_list           444  7.0   32.364   47.853   32.364   47.853
+ fft_wrap_pw1pw2                   7744  9.8    0.072    0.077   43.766   44.004
+ fft_wrap_pw1pw2_200               5086 10.9    2.357    2.381   42.924   43.183
+ fft3d_ps                          7744 11.8   28.013   28.871   38.312   38.531
+ evaluate_core_matrix_traces        221  6.0    2.536    7.363   36.791   37.890
+ calculate_ptrace_kp                442  7.0    0.849   11.143   34.255   35.675
+ mp_sum_dv                          882  8.0   33.276   35.514   33.276   35.514
+ dbcsr_dot_batch                    444  8.0    0.096    0.867   33.351   35.513
+ mp_alltoall_d11v                  3987  9.6   21.404   33.334   21.404   33.334
+ rs_gather_matrices                 442 10.0    0.040    0.047   21.272   33.214
+ density_rs2pw                      444  7.0    0.016    0.023   22.893   31.836
+ transfer_rs2pw                    1778  8.0    0.020    0.028   17.207   26.512
+ mp_waitany                       19580 11.5   16.382   25.670   16.382   25.670
+ mp_sum_dm                          220  7.0   20.141   25.666   20.141   25.666
+ transfer_rs2pw_200                 446  9.0    0.426    0.512   16.368   25.659
+ qs_scf_new_mos                     221  5.0    7.789    7.790   20.121   20.127
+ qs_vxc_create                      221  8.0    1.798    1.799   15.792   15.941
+ xc_vxc_pw_create                   221  9.0    0.261    0.305   13.994   14.143
+ xc_rho_set_and_dset_create         221 10.0    3.998    4.050    9.899   10.104
+ eigensolver                        442  6.0    0.270    0.273    9.428    9.444
+ cp_fm_syevd                        442  7.0    0.009    0.010    8.200    8.210
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-05 02:04:59.706
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2cn0807
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2963567
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_magnetic_scf/0345_foru
+                                           m_magnetic_2024_2026/runs/ni111_16/br
+                                           oyden

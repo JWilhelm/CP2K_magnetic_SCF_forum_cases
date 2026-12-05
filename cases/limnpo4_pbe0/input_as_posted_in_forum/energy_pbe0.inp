@@ -1,0 +1,152 @@
+
+&GLOBAL
+  PROJECT      NMR
+  RUN_TYPE     ENERGY
+  PRINT_LEVEL  MEDIUM
+&END GLOBAL
+
+
+
+&FORCE_EVAL
+  METHOD QS
+  &SUBSYS
+    &CELL
+        CELL_FILE_NAME ./1529149.cif
+        CELL_FILE_FORMAT cif
+        MULTIPLE_UNIT_CELL 2 2 2
+    &END CELL
+    &TOPOLOGY
+      COORD_FILE_NAME ./1529149.cif
+      COORD_FILE_FORMAT cif
+      MULTIPLE_UNIT_CELL 2 2 2
+    &END TOPOLOGY    
+    
+
+    &KIND P+5
+        ELEMENT P
+        BASIS_SET  IGLO-II
+        #BASIS_SET AUX_FIT FIT3
+        POTENTIAL  ALL
+    &END KIND
+
+    &KIND Li+1
+        ELEMENT Li
+      BASIS_SET  Ahlrichs-VTZ
+      #BASIS_SET AUX_FIT FIT3
+      POTENTIAL  ALL
+    &END KIND
+
+    
+    &KIND O-2
+        ELEMENT O
+      BASIS_SET  IGLO-II
+      #BASIS_SET AUX_FIT FIT3
+      POTENTIAL  ALL
+    &END KIND
+    
+
+
+    &KIND Mn+2
+        ELEMENT Mn
+      BASIS_SET  Ahlrichs-VTZ
+      #BASIS_SET AUX_FIT admm-dzp-q15
+      POTENTIAL  ALL
+      #MAGNETIZATION 5
+    &END KIND
+  &END SUBSYS
+    
+    
+
+
+  
+  &DFT
+    BASIS_SET_FILE_NAME EMSL_BASIS_SETS
+    #BASIS_SET_FILE_NAME BASIS_ADMM_UZH
+    #BASIS_SET_FILE_NAME BASIS_ADMM
+    POTENTIAL_FILE_NAME POTENTIAL
+    WFN_RESTART_FILE_NAME  ./PBE-RESTART.wfn
+    MULTIPLICITY 161
+    RELAX_MULTIPLICITY 0.0001
+    LSD
+    CHARGE 0
+    #&AUXILIARY_DENSITY_MATRIX_METHOD
+     #   ADMM_PURIFICATION_METHOD NONE
+	#	METHOD BASIS_PROJECTION
+    #&END AUXILIARY_DENSITY_MATRIX_METHOD
+    &MGRID
+      NGRIDS 5
+      REL_CUTOFF 60
+      COMMENSURATE 
+      CUTOFF 250
+    &END MGRID
+    &QS
+      METHOD GAPW
+      EPS_PGF_ORB 1.0E-20
+    &END QS
+    &POISSON
+    &END POISSON
+    &SCF
+      MAX_SCF     500
+      MAX_DIIS    7
+      EPS_SCF     1.0E-7
+      SCF_GUESS   RESTART
+      &DIAGONALIZATION T
+        ALGORITHM STANDARD
+        MAX_ITER  40
+      &END DIAGONALIZATION
+    #&SMEAR
+        #METHOD FERMI_DIRAC
+        #ELECTRONIC_TEMPERATURE 300.
+    #&END SMEAR
+    &MIXING
+      METHOD BROYDEN_MIXING
+      ALPHA 0.3
+      BETA 1.5
+      NBROYDEN 14
+    &END MIXING
+    ADDED_MOS 500
+      
+
+    &END SCF  
+        &XC
+          &HF
+            FRACTION 0.25
+            &SCREENING
+              EPS_SCHWARZ 1.0E-6
+              SCREEN_ON_INITIAL_P T
+            &END SCREENING
+            &INTERACTION_POTENTIAL
+                POTENTIAL_TYPE TRUNCATED
+                CUTOFF_RADIUS 2.4
+            &END INTERACTION_POTENTIAL
+            &MEMORY
+                EPS_STORAGE_SCALING 0.1
+                MAX_MEMORY 2400
+            &END MEMORY
+          &END HF
+          &XC_FUNCTIONAL PBE
+            &PBE
+              SCALE_C 1.0
+              SCALE_X 0.75
+            &END PBE
+          &END XC_FUNCTIONAL
+        &END XC
+    &PRINT
+        &E_DENSITY_CUBE
+            FILENAME E_DENSITY
+        &END E_DENSITY_CUBE
+        &HYPERFINE_COUPLING_TENSOR
+            FILENAME hfc
+            INTERACTION_RADIUS 30
+        &END HYPERFINE_COUPLING_TENSOR
+    &END PRINT
+  &END DFT
+  
+  &PROPERTIES
+
+  &END PROPERTIES
+&END FORCE_EVAL
+
+
+
+    

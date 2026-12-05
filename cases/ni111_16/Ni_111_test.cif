@@ -1,0 +1,32 @@
+data_global
+_cell_length_a 4.98496
+_cell_length_b 4.98496
+_cell_length_c 18.1404
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_symmetry_space_group_name_H-M 'P -1'
+loop_
+_symmetry_equiv_pos_as_xyz
+  'x,y,z'
+loop_
+_atom_site_label
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+Ni -4.76407e-34 4.58047e-33 0.112186
+Ni 0.5 4.58047e-33 0.112186
+Ni 5.38404e-17 0.5 0.112186
+Ni 0.5 0.5 0.112186
+Ni 0.333333 0.166667 0.224372
+Ni 0.833333 0.166667 0.224372
+Ni 0.333333 0.666667 0.224372
+Ni 0.833333 0.666667 0.224372
+Ni 0.166667 0.333333 0.336558
+Ni 0.666667 0.333333 0.336558
+Ni 0.166667 0.833333 0.336558
+Ni 0.666667 0.833333 0.336558
+Ni 2.34681e-32 1.90437e-32 0.448744
+Ni 0.5 1.90437e-32 0.448744
+Ni 6.2231e-17 0.5 0.448744
+Ni 0.5 0.5 0.448744

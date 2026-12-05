@@ -1,0 +1,137 @@
+&GLOBAL
+  PRINT_LEVEL MEDIUM
+  PROJECT_NAME mof
+  RUN_TYPE ENERGY
+&END GLOBAL
+&FORCE_EVAL
+  METHOD Quickstep
+  &PRINT
+    &TOTAL_NUMBERS ON
+    &END TOTAL_NUMBERS
+  &END PRINT
+  &SUBSYS
+    &CELL
+      A 0.0 13.19465 13.19465
+      B 13.19465 0.0 13.19465
+      C 13.19465 13.19465 0.0        
+      PERIODIC XYZ
+    &END CELL
+    &TOPOLOGY
+      COORD_FILE_NAME /u/zluo4/mof/structure/Cu_mof_dehyd_primitive.xyz
+      COORDINATE xyz
+      CONNECTIVITY OFF
+    &END TOPOLOGY
+    &KIND O
+      POTENTIAL GTH-PBE-q6
+      BASIS_SET DZVP-MOLOPT-SR-GTH
+      &BS
+        &ALPHA
+          NEL +2
+          L    1
+          N    2
+        &END ALPHA
+        &BETA
+          NEL +2
+          L    1
+          N    2
+        &END BETA
+      &END BS
+    &END KIND
+    &KIND C
+      POTENTIAL GTH-PBE-q4
+      BASIS_SET DZVP-MOLOPT-SR-GTH
+    &END KIND
+    &KIND H
+      POTENTIAL GTH-PBE-q1
+      BASIS_SET DZVP-MOLOPT-SR-GTH
+    &END KIND
+    &KIND Cu1
+      ELEMENT Cu
+      POTENTIAL GTH-PBE-q11
+      BASIS_SET DZVP-MOLOPT-SR-GTH
+      &BS
+        &ALPHA
+          NEL -1 -2
+          L    0  2
+          N    4  3
+        &END
+        &BETA
+          NEL -1  0
+          L    0  2
+          N    4  3
+        &END
+      &END BS
+    &END KIND
+    &KIND Cu2
+      ELEMENT Cu
+      POTENTIAL GTH-PBE-q11
+      BASIS_SET DZVP-MOLOPT-SR-GTH
+      &BS
+        &BETA
+          NEL -1 -2
+          L    0  2
+          N    4  3
+        &END
+        &ALPHA
+          NEL -1  0
+          L    0  2
+          N    4  3
+        &END
+      &END BS
+    &END KIND
+  &END SUBSYS
+  &DFT
+    UKS .TRUE.
+    MULTIPLICITY 1
+    POTENTIAL_FILE_NAME /u/zluo4/packages/cp2k/data/GTH_POTENTIALS
+    BASIS_SET_FILE_NAME /u/zluo4/packages/cp2k/data/BASIS_MOLOPT
+    &MGRID
+      REL_CUTOFF 40 
+      NGRIDS 4
+      CUTOFF 300
+    &END MGRID
+    &QS
+      METHOD GAPW
+      EPS_DEFAULT 1e-10
+!      EXTRAPOLATION USE_PREV_WF
+    &END QS
+    &XC
+      &XC_FUNCTIONAL
+        &MGGA_X_M06_L
+        &END MGGA_X_M06_L
+        &MGGA_C_M06_L
+        &END MGGA_C_M06_L
+      &END XC_FUNCTIONAL
+    &END XC
+    &SCF
+      EPS_SCF 1e-06
+      CHOLESKY INVERSE
+      SCF_GUESS RESTART
+      MAX_SCF 10
+      LEVEL_SHIFT 0.2
+      IGNORE_CONVERGENCE_FAILURE .TRUE.
+!      &OUTER_SCF T
+!         EPS_SCF 1E-06
+!         MAX_SCF 1
+!       &END OUTER_SCF
+!
+!      # USE OT TO OPTIMIZE
+!      &OT T
+!        MINIMIZER DIIS
+!        PRECONDITIONER FULL_ALL
+!      &END OT
+
+      ADDED_MOS 10
+      # USE DIRECT DIAGONALIZATION
+      &DIAGONALIZATION ON
+        ALGORITHM STANDARD
+      &END DIAGONALIZATION
+      &MIXING T
+        METHOD BROYDEN_MIXING
+!        BETA 100
+!        ALPHA 0.001
+!        NBUFFER 2
+      &END MIXING
+    &END SCF
+  &END DFT
+&END FORCE_EVAL
