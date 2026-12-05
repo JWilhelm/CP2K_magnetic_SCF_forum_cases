@@ -51,7 +51,7 @@ Energies are total energies in Hartree as printed by CP2K. The integrated absolu
 | system folder | thread | atoms | what the user saw | SCF steps | total energy (Ha) | integrated absolute spin density | lower state found by a start-configuration search (meV per cell) |
 |---|---|---|---|---|---|---|---|
 | [cr2o2](cases/cr2o2) | [SCF convergence issues in CP2K - oscillating energy behavior](https://groups.google.com/g/cp2k/c/jHAkC_c4_qA) | 4 | residual 0.015-0.37 | 49 | -205.58735 | 8.30 | -160 |
-| [limnpo4_pbe](cases/limnpo4_pbe) | SCF not converging when using hybrid functional - wildly varying multiplicity (Nov 2024) | 224 | PBE converged | 23 | -57617.73990 | 160.1 | not searched |
+| [limnpo4_pbe](cases/limnpo4_pbe) | [SCF not converging when using hybrid functional - wildly varying multiplicity](https://groups.google.com/g/cp2k/c/pjA9yrthhXo) | 224 | PBE converged | 23 | -57617.73990 | 160.1 | not searched |
 | [fe_silicate_melt](cases/fe_silicate_melt) | [Persistent SCF convergence issues for a spin-polarized Fe(II)-bearing silicate melt](https://groups.google.com/g/cp2k/c/6_yw9RkGyhU) | 153 | not converged (VASP converges) | 259 | -4046.60118 | 1.23 | -2927 |
 | [ni111_amine_144](cases/ni111_amine_144) | [SCF is a convergent trend, but rebound in Ni(111) optimization](https://groups.google.com/g/cp2k/c/CPYBY9wfokY) | 144 | residual 0.006-0.02 | 64 | -24387.50305 | 84.5 | none |
 | [ni111_amine_96](cases/ni111_amine_96) | [SCF is a convergent trend, but rebound in Ni(111) optimization](https://groups.google.com/g/cp2k/c/CPYBY9wfokY) | 96 | residual 0.006-0.02 | 54 | -16253.15339 | 36.8 | -490 |
